@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>오늘의 갓생 | Today's Productive Life</title>
+  <meta name="description" content="선택 장애를 극복하고 할 일을 즉시 시작할 수 있는 룰렛 추천 서비스">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* Design System & Variables */
+    :root {
+      --bg-gradient-start: #0f172a;
+      --bg-gradient-end: #1e1b4b;
+      --card-bg: rgba(30, 41, 59, 0.7);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text-primary: #f8fafc;
+      --text-muted: #94a3b8;
+      
+      /* Neon Accents */
+      --primary: #a855f7;
+      --primary-hover: #c084fc;
+      --primary-glow: rgba(168, 85, 247, 0.4);
+      
+      --success: #10b981;
+      --success-hover: #34d399;
+      --success-glow: rgba(16, 185, 129, 0.4);
+      
+      --error: #f43f5e;
+      --error-hover: #fb7185;
+      --error-glow: rgba(244, 63, 94, 0.4);
+      
+      --cyan: #06b6d4;
+      --amber: #f59e0b;
+      --pink: #ec4899;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Outfit', 'Noto Sans KR', sans-serif;
+      background: radial-gradient(circle at 50% 50%, var(--bg-gradient-end) 0%, var(--bg-gradient-start) 100%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar Style */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.3);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--card-border);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Container Layout */
+    .app-wrapper {
+      width: 100%;
+      max-width: 1100px;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    /* Header Section */
+    header {
+      text-align: center;
+      margin-bottom: 1rem;
+      animation: fadeInDown 0.8s ease-out;
+    }
+
+    .title-badge {
+      display: inline-block;
+      background: rgba(168, 85, 247, 0.15);
+      border: 1px solid var(--primary);
+      color: var(--primary-hover);
+      padding: 0.35rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+      box-shadow: 0 0 15px rgba(168, 85, 247, 0.2);
+    }
+
+    h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.2;
+      background: linear-gradient(135deg, #c084fc 0%, #6366f1 50%, #22d3ee 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.03em;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      font-weight: 300;
+    }
+
+    .quote-card {
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 3px solid var(--primary);
+      padding: 0.5rem 1.5rem;
+      max-width: 600px;
+      margin: 0 auto;
+      font-style: italic;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      border-radius: 0 8px 8px 0;
+    }
+
+    /* Dashboard Layout */
+    .dashboard {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 868px) {
+      .dashboard {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Glassmorphism Panel Base */
+    .panel {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 2rem;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.4);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .panel:hover {
+      box-shadow: 0 16px 48px 0 rgba(0, 0, 0, 0.5);
+    }
+
+    .panel-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      padding-bottom: 0.75rem;
+    }
+
+    .panel-title .badge {
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.2rem 0.6rem;
+      border-radius: 8px;
+      color: var(--text-muted);
+      margin-left: auto;
+    }
+
+    /* Left Panel: Todo Form & List */
+    .todo-form {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .input-wrapper {
+      position: relative;
+      flex-grow: 1;
+    }
+
+    .todo-input {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1.5px solid var(--card-border);
+      color: var(--text-primary);
+      padding: 0.85rem 1.2rem;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: all 0.3s ease;
+    }
+
+    .todo-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 12px var(--primary-glow);
+      background: rgba(15, 23, 42, 0.8);
+    }
+
+    .add-btn {
+      background: linear-gradient(135deg, var(--primary) 0%, #7c3aed 100%);
+      color: white;
+      border: none;
+      padding: 0 1.5rem;
+      border-radius: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .add-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(168, 85, 247, 0.5);
+      background: linear-gradient(135deg, var(--primary-hover) 0%, #8b5cf6 100%);
+    }
+
+    .add-btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .add-btn:disabled {
+      background: #334155;
+      color: #64748b;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .todo-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      max-height: 380px;
+      overflow-y: auto;
+      padding-right: 0.25rem;
+    }
+
+    .todo-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      padding: 0.9rem 1.2rem;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      animation: slideInUp 0.4s ease-out;
+    }
+
+    .todo-item:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.08);
+      transform: translateX(4px);
+    }
+
+    .todo-item.completed {
+      background: rgba(16, 185, 129, 0.03);
+      border-color: rgba(16, 185, 129, 0.15);
+      opacity: 0.65;
+    }
+
+    .todo-item.completed .todo-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .todo-item-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .index-badge {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .completed .index-badge {
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--success-hover);
+    }
+
+    .todo-text {
+      font-size: 1rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 400;
+    }
+
+    .delete-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 0.3rem;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .delete-btn:hover {
+      color: var(--error);
+      background: rgba(244, 63, 94, 0.1);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .empty-icon {
+      font-size: 2.5rem;
+      opacity: 0.5;
+    }
+
+    /* Right Panel: Roulette Player */
+    .roulette-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      position: relative;
+    }
+
+    .roulette-wheel-wrapper {
+      position: relative;
+      width: 320px;
+      height: 320px;
+    }
+
+    canvas#roulette-canvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      box-shadow: 0 0 35px rgba(0, 0, 0, 0.5), 0 0 20px rgba(168, 85, 247, 0.15);
+      z-index: 1;
+    }
+
+    /* HTML Needle/Pointer positioned precisely on top center */
+    .roulette-needle {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 28px;
+      height: 34px;
+      z-index: 10;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+      transform-origin: 50% 10px;
+      transition: transform 0.05s ease;
+    }
+
+    .roulette-actions {
+      display: flex;
+      gap: 0.75rem;
+      width: 100%;
+      justify-content: center;
+      margin-top: 0.5rem;
+    }
+
+    .spin-btn {
+      flex-grow: 2;
+      background: linear-gradient(135deg, var(--primary) 0%, #7c3aed 100%);
+      color: white;
+      border: none;
+      padding: 0.9rem 1.8rem;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 20px var(--primary-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .spin-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(168, 85, 247, 0.6);
+      background: linear-gradient(135deg, var(--primary-hover) 0%, #8b5cf6 100%);
+    }
+
+    .spin-btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .spin-btn:disabled {
+      background: #334155;
+      color: #64748b;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .veto-btn {
+      flex-grow: 1;
+      background: rgba(244, 63, 94, 0.07);
+      color: var(--error-hover);
+      border: 1px dashed var(--error);
+      padding: 0.9rem 1.2rem;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+    }
+
+    .veto-btn:hover:not(:disabled) {
+      background: rgba(244, 63, 94, 0.15);
+      border-style: solid;
+      transform: translateY(-2px);
+    }
+
+    .veto-btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .veto-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none !important;
+      border-color: rgba(255, 255, 255, 0.1);
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    /* Recommendation Modal/Card */
+    .recommendation-card {
+      background: rgba(168, 85, 247, 0.08);
+      border: 1.5px solid rgba(168, 85, 247, 0.25);
+      border-radius: 20px;
+      padding: 1.5rem;
+      width: 100%;
+      text-align: center;
+      animation: glowPulse 2s infinite ease-in-out, scaleIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1rem;
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.1);
+    }
+
+    .rec-header {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary-hover);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .rec-task {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #fff;
+      text-shadow: 0 0 15px rgba(255, 255, 255, 0.2), 0 0 8px var(--primary-glow);
+      word-break: break-all;
+      line-height: 1.4;
+      margin: 0.25rem 0;
+    }
+
+    .complete-btn {
+      background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+      color: white;
+      border: none;
+      padding: 0.85rem 2rem;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      width: 100%;
+      max-width: 260px;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 15px var(--success-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .complete-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5);
+      background: linear-gradient(135deg, var(--success-hover) 0%, #10b981 100%);
+    }
+
+    .complete-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Statistics Card */
+    .stats-card {
+      margin-top: 2rem;
+      grid-column: 1 / span 2;
+    }
+
+    @media (max-width: 868px) {
+      .stats-card {
+        grid-column: 1;
+      }
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 480px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+    }
+
+    .stat-item {
+      background: rgba(15, 23, 42, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      border-radius: 16px;
+      padding: 1.25rem 1rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.25rem;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .stat-value {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .stat-value.highlight {
+      color: var(--cyan);
+      text-shadow: 0 0 10px rgba(6, 182, 212, 0.2);
+    }
+
+    .stat-value.success {
+      color: var(--success-hover);
+      text-shadow: 0 0 10px rgba(16, 185, 129, 0.2);
+    }
+
+    .progress-container {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .progress-bar-bg {
+      height: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 9999px;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--success) 100%);
+      width: 0%;
+      border-radius: 9999px;
+      transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+    }
+
+    .progress-text {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* Date Indicator Badge */
+    .date-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 0.4rem 1rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      width: fit-content;
+      margin: 0 auto 1.5rem auto;
+      font-weight: 500;
+    }
+
+    .date-badge::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: var(--success);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--success);
+    }
+
+    /* Animations */
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes glowPulse {
+      0%, 100% {
+        box-shadow: 0 0 15px rgba(168, 85, 247, 0.1), inset 0 0 15px rgba(168, 85, 247, 0.05);
+        border-color: rgba(168, 85, 247, 0.25);
+      }
+      50% {
+        box-shadow: 0 0 25px rgba(168, 85, 247, 0.25), inset 0 0 20px rgba(168, 85, 247, 0.1);
+        border-color: rgba(168, 85, 247, 0.5);
+      }
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      margin-top: auto;
+      padding-top: 3rem;
+      color: rgba(255, 255, 255, 0.2);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    /* Toast Notification styles */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0.9rem 1.4rem;
+      border-radius: 12px;
+      color: var(--text-primary);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transform: translateY(30px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      backdrop-filter: blur(8px);
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast.success {
+      border-color: rgba(16, 185, 129, 0.3);
+      border-left: 4px solid var(--success);
+    }
+
+    .toast.info {
+      border-color: rgba(168, 85, 247, 0.3);
+      border-left: 4px solid var(--primary);
+    }
+
+    .toast.warning {
+      border-color: rgba(245, 158, 11, 0.3);
+      border-left: 4px solid var(--amber);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fullscreen Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="app-wrapper">
+    <header>
+      <div class="title-badge">Today's Productive Life</div>
+      <h1>오늘의 갓생</h1>
+      <p class="subtitle">선택 장애 극복! 룰렛이 결정하는 생산적인 하루</p>
+      <div class="quote-card" id="random-quote">"인생에서 가장 어려운 것은 시작하겠다는 결정이다."</div>
+    </header>
+
+    <div class="date-badge" id="today-date">2026년 06월 21일 (일)</div>
+
+    <div class="dashboard">
+      
+      <!-- Left Panel: Todo Manager -->
+      <section class="panel">
+        <h2 class="panel-title">
+          오늘 할 일 등록 📝
+          <span class="badge" id="todo-count">0 / 5</span>
+        </h2>
+        
+        <form class="todo-form" id="todo-form" onsubmit="handleAddTodo(event)">
+          <div class="input-wrapper">
+            <input 
+              type="text" 
+              class="todo-input" 
+              id="todo-input" 
+              placeholder="오늘 해야 할 일 입력... (예: 운동하기)" 
+              maxlength="24"
+              autocomplete="off"
+            >
+          </div>
+          <button type="submit" class="add-btn" id="add-btn">
+            추가 
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          </button>
+        </form>
+
+        <ul class="todo-list" id="todo-list">
+          <!-- Dynamically populated -->
+        </ul>
+      </section>
+
+      <!-- Right Panel: Roulette & Spin -->
+      <section class="panel">
+        <h2 class="panel-title">갓생 룰렛 ⚡</h2>
+        
+        <div class="roulette-container">
+          <div class="roulette-wheel-wrapper">
+            <!-- Custom Styled Needle -->
+            <svg class="roulette-needle" id="roulette-needle" viewBox="0 0 28 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M14 34L28 10C28 4.47715 23.5228 0 18 0H10C4.47715 0 0 4.47715 0 10L14 34Z" fill="#f59e0b"/>
+              <path d="M14 26L22 10C22 7.79086 20.2091 6 18 6H10C7.79086 6 6 7.79086 6 10L14 26Z" fill="#fff7ed"/>
+            </svg>
+            <canvas id="roulette-canvas" width="360" height="360"></canvas>
+          </div>
+
+          <div class="roulette-actions">
+            <button class="spin-btn" id="spin-btn" onclick="spinWheel()">
+              오늘의 갓생 시작 ⚡
+            </button>
+            <button class="veto-btn" id="veto-btn" onclick="useVeto()" disabled>
+              거부권 사용 (1/1) 🚫
+            </button>
+          </div>
+
+          <!-- Recommendation Result Output -->
+          <div class="recommendation-card" id="recommendation-card">
+            <div class="rec-header">🎯 추천된 갓생 미션</div>
+            <div class="rec-task" id="rec-task">방 청소하기</div>
+            <button class="complete-btn" onclick="completeTask()">
+              갓생 완료! 🎉
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Panel: Stats Board -->
+      <section class="panel stats-card">
+        <h2 class="panel-title">오늘의 갓생 리포트 📊</h2>
+        
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-label">등록한 할 일</div>
+            <div class="stat-value highlight" id="stats-registered">0개</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">완료한 할 일</div>
+            <div class="stat-value success" id="stats-completed">0개</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">오늘의 완료율</div>
+            <div class="stat-value" id="stats-rate">0%</div>
+          </div>
+        </div>
+
+        <div class="progress-container">
+          <div class="progress-text">
+            <span>달성도</span>
+            <span id="progress-percent">0%</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progress-bar-fill"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      &copy; 2026 오늘의 갓생. Designed for a highly productive day.
+    </footer>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script>
+    // --- 갓생 격언 리스트 ---
+    const quotes = [
+      "인생에서 가장 어려운 것은 시작하겠다는 결정이다.",
+      "완벽하게 할 필요 없다. 일단 그냥 가볍게 시작하자!",
+      "시작이 반이다. 룰렛이 골라준 일부터 집중해보자.",
+      "가장 큰 낭비는 고민하는 시간이다. 결정된 것에 주저 없이 행동하라.",
+      "미루는 습관을 치료하는 유일한 약은 '지금 당장 시작'하는 것이다.",
+      "오늘 걷지 않으면 내일은 뛰어야 한다. 한 걸음씩 갓생 살자!",
+      "행동은 생각보다 강하다. 머리 속 계산을 멈추고 룰렛에 몸을 맡기자.",
+      "사소한 완료가 모여 위대한 하루를 만든다."
+    ];
+
+    // --- 앱 상태 변수 (State) ---
+    let state = {
+      todos: [],            // 등록된 할 일 (Strings)
+      completed: [],        // 완료된 할 일 (Strings)
+      vetoUsed: false,      // 거부권 사용 여부
+      lastDate: "",         // 마지막 접속 일자 (YYYY-MM-DD)
+      currentSelected: null // 룰렛으로 현재 추천된 할 일 (String)
+    };
+
+    // 룰렛 회전 애니메이션용 변수
+    let isSpinning = false;
+    let wheelRotation = 0; // 라디안
+    let needleWobble = 0; // 바늘 꺾임 각도 (도)
+    
+    // Canvas & Context references
+    const canvas = document.getElementById('roulette-canvas');
+    const ctx = canvas.getContext('2d');
+    const needleSvg = document.getElementById('roulette-needle');
+
+    // 룰렛 배색 세트 (네온 톤 5색)
+    const sectorColors = [
+      '#a855f7', // Violet
+      '#06b6d4', // Cyan
+      '#10b981', // Emerald
+      '#f59e0b', // Amber
+      '#ec4899'  // Pink
+    ];
+
+    // --- 초기화 (Lifecycle) ---
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      checkDateReset();
+      setTodayDateDisplay();
+      setRandomQuote();
+      renderUI();
+      drawWheel();
+      
+      // 주기적으로 탭 포커스 시 날짜가 바뀌었는지 체크
+      window.addEventListener('focus', () => {
+        checkDateReset();
+        renderUI();
+        drawWheel();
+      });
+    });
+
+    // --- 오늘 날짜 세팅 ---
+    function setTodayDateDisplay() {
+      const now = new Date();
+      const weekdays = ['일', '월', '화', '수', '목', '금', '토'];
+      
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, '0');
+      const date = String(now.getDate()).padStart(2, '0');
+      const day = weekdays[now.getDay()];
+      
+      document.getElementById('today-date').innerText = `${year}년 ${month}월 ${date}일 (${day})`;
+    }
+
+    // --- 랜덤 격언 세팅 ---
+    function setRandomQuote() {
+      const idx = Math.floor(Math.random() * quotes.length);
+      document.getElementById('random-quote').innerText = `"${quotes[idx]}"`;
+    }
+
+    // --- 데이터 불러오기 (Local Storage) ---
+    function loadState() {
+      try {
+        const saved = localStorage.getItem('todays_godsaeng_state');
+        if (saved) {
+          state = JSON.parse(saved);
+        }
+      } catch (e) {
+        console.error('Failed to load state from localStorage', e);
+      }
+    }
+
+    // --- 데이터 저장하기 ---
+    function saveState() {
+      try {
+        localStorage.setItem('todays_godsaeng_state', JSON.stringify(state));
+      } catch (e) {
+        console.error('Failed to save state to localStorage', e);
+      }
+    }
+
+    // --- 날짜 변경 감지 및 리셋 (Veto, Completed) ---
+    function checkDateReset() {
+      const todayStr = new Date().toLocaleDateString('sv'); // YYYY-MM-DD 포맷 확보
+      
+      if (state.lastDate !== todayStr) {
+        // 날짜가 변경되었을 때의 리셋 규칙:
+        // 1. 어제 완료하지 못한 할 일(todos 중 completed에 없는 항목)은 오늘로 이월한다.
+        const carryOverTodos = state.todos.filter(t => !state.completed.includes(t));
+        
+        state.todos = carryOverTodos;
+        state.completed = [];
+        state.vetoUsed = false;
+        state.currentSelected = null;
+        state.lastDate = todayStr;
+        
+        saveState();
+        showToast('☀️ 새로운 하루가 시작되었습니다! 할 일과 거부권이 초기화됩니다.', 'info');
+      }
+    }
+
+    // --- Toast 알림 창 띄우기 ---
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      
+      let icon = 'ℹ️';
+      if (type === 'success') icon = '🎉';
+      if (type === 'warning') icon = '⚠️';
+      
+      toast.innerHTML = `<span>${icon}</span> <span>${message}</span>`;
+      container.appendChild(toast);
+      
+      // 애니메이션 유도
+      setTimeout(() => toast.classList.add('show'), 10);
+      
+      // 3.5초 뒤 삭제
+      setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    // --- 할 일 추가 (Add) ---
+    function handleAddTodo(e) {
+      e.preventDefault();
+      
+      if (isSpinning) {
+        showToast('룰렛이 회전하는 중에는 할 일을 추가할 수 없습니다.', 'warning');
+        return;
+      }
+      
+      const input = document.getElementById('todo-input');
+      const text = input.value.trim();
+      
+      if (!text) {
+        showToast('할 일을 입력해주세요.', 'warning');
+        return;
+      }
+      
+      if (state.todos.length >= 5) {
+        showToast('할 일은 하루 최대 5개까지만 등록할 수 있습니다.', 'warning');
+        return;
+      }
+      
+      if (state.todos.includes(text)) {
+        showToast('이미 등록된 할 일입니다.', 'warning');
+        return;
+      }
+      
+      // 추가
+      state.todos.push(text);
+      saveState();
+      
+      input.value = '';
+      showToast('할 일이 추가되었습니다.', 'success');
+      
+      renderUI();
+      drawWheel();
+    }
+
+    // --- 할 일 삭제 (Delete) ---
+    function handleDeleteTodo(index) {
+      if (isSpinning) {
+        showToast('룰렛이 회전하는 중에는 할 일을 삭제할 수 없습니다.', 'warning');
+        return;
+      }
+      
+      const itemToDelete = state.todos[index];
+      
+      // 할 일 삭제 시 completed 리스트에서도 삭제 처리
+      state.todos.splice(index, 1);
+      state.completed = state.completed.filter(t => t !== itemToDelete);
+      
+      // 만약 삭제하려는 할 일이 현재 선택된 미션 카드와 일치할 경우 추천 카드 비활성화
+      if (state.currentSelected === itemToDelete) {
+        state.currentSelected = null;
+      }
+      
+      saveState();
+      showToast('할 일이 삭제되었습니다.', 'info');
+      
+      renderUI();
+      drawWheel();
+    }
+
+    // --- 룰렛 그리기 (HTML5 Canvas Drawing) ---
+    function drawWheel() {
+      const centerX = canvas.width / 2;
+      const centerY = canvas.height / 2;
+      const radius = canvas.width / 2 - 15; // 바깥 불빛 테두리용 여백
+      
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      // 1. 회전 중심점으로 캔버스 변환
+      ctx.save();
+      ctx.translate(centerX, centerY);
+      ctx.rotate(wheelRotation);
+      
+      // 아직 완료하지 않은 실제 룰렛 대상 아이템만 선별
+      const activeItems = state.todos.filter(t => !state.completed.includes(t));
+      
+      if (activeItems.length === 0) {
+        // 할 일이 없을 때 그리는 기본 휠
+        ctx.beginPath();
+        ctx.arc(0, 0, radius, 0, 2 * Math.PI);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
+        ctx.stroke();
+        
+        ctx.restore();
+        
+        // 텍스트는 회전시키지 않기 위해 restore 후 작성
+        ctx.fillStyle = varColor('--text-muted');
+        ctx.font = '500 15px "Noto Sans KR"';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('할 일을 먼저 추가해 주세요 📝', centerX, centerY);
+        return;
+      }
+      
+      const arc = (2 * Math.PI) / activeItems.length;
+      
+      // 2. 부채꼴 그리기
+      for (let i = 0; i < activeItems.length; i++) {
+        const startAngle = i * arc;
+        const endAngle = (i + 1) * arc;
+        
+        // 부채꼴 색상
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.arc(0, 0, radius, startAngle, endAngle);
+        ctx.closePath();
+        ctx.fillStyle = sectorColors[i % sectorColors.length];
+        ctx.fill();
+        
+        // 부채꼴 경계 테두리선
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = 'rgba(15, 23, 42, 0.5)';
+        ctx.stroke();
+      }
+      
+      // 3. 부채꼴 내부에 글자 적기 (Radial text)
+      for (let i = 0; i < activeItems.length; i++) {
+        const textAngle = i * arc + arc / 2;
+        ctx.save();
+        ctx.rotate(textAngle);
+        
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 15px "Noto Sans KR"';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        
+        // 글자가 가독성 있도록 그림자 효과 적용
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.6)';
+        ctx.shadowBlur = 4;
+        ctx.shadowOffsetX = 1;
+        ctx.shadowOffsetY = 1;
+        
+        // 글씨 위치 잡기 (바깥 지름 근처에 안쪽으로 배치)
+        const textDistance = radius - 25;
+        const text = activeItems[i];
+        
+        // 텍스트가 너무 길면 잘라내기
+        let displayTarget = text;
+        if (text.length > 8) {
+          displayTarget = text.substring(0, 7) + '..';
+        }
+        
+        ctx.fillText(displayTarget, textDistance, 0);
+        ctx.restore();
+      }
+      
+      ctx.restore(); // 회전 변환 복구
+      
+      // --- 회전의 영향이 전혀 없는 정적 영역(테두리, 바늘 등) 그리기 ---
+      
+      // 4. 룰렛 바깥 링 (불빛 장식 포함)
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
+      ctx.lineWidth = 10;
+      ctx.strokeStyle = '#1e1b4b'; // 어두운 인디고 컬러의 프레임
+      ctx.stroke();
+      
+      // 링 위의 네온 LED 도트 디자인
+      const bulbCount = 24;
+      for (let i = 0; i < bulbCount; i++) {
+        const angle = (i * 2 * Math.PI) / bulbCount;
+        const bulbX = centerX + radius * Math.cos(angle);
+        const bulbY = centerY + radius * Math.sin(angle);
+        
+        ctx.beginPath();
+        ctx.arc(bulbX, bulbY, 3, 0, 2 * Math.PI);
+        
+        // 스피닝 상태에 따라 불빛이 반짝거리는 연출
+        const isLit = isSpinning 
+          ? Math.floor((Date.now() / 150) + i) % 2 === 0
+          : i % 2 === 0;
+          
+        ctx.fillStyle = isLit ? '#f59e0b' : '#475569';
+        ctx.shadowColor = isLit ? '#f59e0b' : 'transparent';
+        ctx.shadowBlur = isLit ? 8 : 0;
+        ctx.fill();
+      }
+      ctx.restore();
+      
+      // 5. 룰렛 중앙 허브 코어 (갓생 로고 영역)
+      ctx.save();
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.4)';
+      ctx.shadowBlur = 10;
+      ctx.shadowOffsetY = 4;
+      
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, 28, 0, 2 * Math.PI);
+      ctx.fillStyle = '#1e293b';
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#6366f1';
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+      
+      ctx.fillStyle = '#c084fc';
+      ctx.font = '900 13px "Noto Sans KR"';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('갓생', centerX, centerY);
+    }
+
+    // --- CSS Root 변수 호출 유틸리티 ---
+    function varColor(cssVarName) {
+      return getComputedStyle(document.documentElement).getPropertyValue(cssVarName).trim();
+    }
+
+    // --- 룰렛 회전 물리 엔진 (Spin animation) ---
+    function spinWheel() {
+      if (isSpinning) return;
+      
+      const activeItems = state.todos.filter(t => !state.completed.includes(t));
+      
+      if (activeItems.length < 2) {
+        showToast('룰렛을 돌리려면 최소 2개 이상의 완료되지 않은 할 일이 필요합니다.', 'warning');
+        return;
+      }
+      
+      // 스핀 시작 처리
+      isSpinning = true;
+      state.currentSelected = null;
+      document.getElementById('recommendation-card').style.display = 'none';
+      renderUI();
+      
+      // 1. 임의의 최종 선정 타겟 설정
+      const randomIndex = Math.floor(Math.random() * activeItems.length);
+      const arc = (2 * Math.PI) / activeItems.length;
+      
+      // 타겟 부채꼴 중심각도 구하기
+      const targetAngleOnWheel = randomIndex * arc + arc / 2;
+      
+      // 룰렛 바늘(Pointer) 위치는 12시 방향인 270도 (-Math.PI / 2)에 존재함.
+      // 바늘이 가리키게 되는 각도: (1.5 * Math.PI - R) % 2PI
+      // 6바퀴 이상의 회전 수 확보
+      const startRotation = wheelRotation % (2 * Math.PI);
+      const spins = 6 + Math.floor(Math.random() * 3); // 6~8 바퀴 회전
+      const targetRotation = startRotation + (1.5 * Math.PI - targetAngleOnWheel - startRotation) + spins * 2 * Math.PI;
+      
+      const duration = 4000; // 4초 회전
+      const startTime = performance.now();
+      
+      let lastCrossIndex = -1;
+      
+      function animate(time) {
+        const elapsed = time - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        
+        // Quintic Ease-Out 감속 곡선 적용 (부드러운 정지 효과)
+        const easeOut = 1 - Math.pow(1 - progress, 5);
+        wheelRotation = startRotation + (targetRotation - startRotation) * easeOut;
+        
+        // 바늘(Needle)이 부채꼴 경계를 지날 때 물리적으로 '팅글' 튀기는 연출
+        const currentPtrAngle = (1.5 * Math.PI - wheelRotation) % (2 * Math.PI);
+        const normalizedPtrAngle = currentPtrAngle < 0 ? currentPtrAngle + 2 * Math.PI : currentPtrAngle;
+        const currentCrossIndex = Math.floor(normalizedPtrAngle / arc);
+        
+        if (currentCrossIndex !== lastCrossIndex) {
+          lastCrossIndex = currentCrossIndex;
+          // 회전 속도가 빠를 수록 바늘 튐 반경을 크게
+          const currentSpeed = (targetRotation - startRotation) * (5 * Math.pow(1 - progress, 4)) / duration;
+          needleWobble = Math.min(currentSpeed * 400, 20); // 최대 20도 튐 제한
+        }
+        
+        // 바늘 꺾임 상태 회복 (감쇠 진동 효과)
+        needleWobble *= 0.82;
+        needleSvg.style.transform = `translateX(-50%) rotate(${-needleWobble}deg)`;
+        
+        drawWheel();
+        
+        if (progress < 1) {
+          requestAnimationFrame(animate);
+        } else {
+          // 정지 완료
+          isSpinning = false;
+          needleSvg.style.transform = `translateX(-50%) rotate(0deg)`;
+          
+          // 최종 추천 선정
+          state.currentSelected = activeItems[randomIndex];
+          saveState();
+          
+          showToast(`오늘의 미션: ${state.currentSelected}! 바로 움직이세요!`, 'success');
+          
+          renderUI();
+          drawWheel();
+        }
+      }
+      
+      requestAnimationFrame(animate);
+    }
+
+    // --- 거부권 사용 (Veto) ---
+    function useVeto() {
+      if (isSpinning || !state.currentSelected) return;
+      
+      if (state.vetoUsed) {
+        showToast('거부권은 오늘 이미 사용하셨습니다.', 'warning');
+        return;
+      }
+      
+      const activeItems = state.todos.filter(t => !state.completed.includes(t));
+      if (activeItems.length < 2) {
+        showToast('거부할 수 있는 다른 대안 할 일이 없습니다.', 'warning');
+        return;
+      }
+      
+      state.vetoUsed = true;
+      saveState();
+      
+      showToast('거부권 사용! 룰렛을 다시 돌립니다. 🚫', 'info');
+      
+      // 추천 결과 창 숨기고 재회전
+      document.getElementById('recommendation-card').style.display = 'none';
+      spinWheel();
+    }
+
+    // --- 할 일 완료 처리 (Complete) ---
+    function completeTask() {
+      if (!state.currentSelected) return;
+      
+      const task = state.currentSelected;
+      
+      // 완료 목록에 추가
+      if (!state.completed.includes(task)) {
+        state.completed.push(task);
+      }
+      
+      // 완료된 항목 제거가 아닌, 리스트에 완료된 상태를 업데이트하기 위해 todos에서는 그대로 유지
+      // 추천 카드 숨기기
+      state.currentSelected = null;
+      saveState();
+      
+      // 🎉 성공 효과 (Confetti + Toast)
+      triggerConfetti();
+      showToast('🎉 오늘의 갓생 성공 지수가 +1 상승했습니다!', 'success');
+      
+      renderUI();
+      drawWheel();
+    }
+
+    // --- 화면 업데이트 (UI Sync) ---
+    function renderUI() {
+      const todoList = document.getElementById('todo-list');
+      todoList.innerHTML = '';
+      
+      // 1. 할 일 목록 리빌드
+      if (state.todos.length === 0) {
+        todoList.innerHTML = `
+          <div class="empty-state">
+            <span class="empty-icon">🥱</span>
+            <span>오늘 등록된 할 일이 없습니다.</span>
+            <span>할 일을 추가하고 갓생을 향해 나아가보세요!</span>
+          </div>
+        `;
+      } else {
+        state.todos.forEach((todo, index) => {
+          const isCompleted = state.completed.includes(todo);
+          const li = document.createElement('li');
+          li.className = `todo-item ${isCompleted ? 'completed' : ''}`;
+          
+          li.innerHTML = `
+            <div class="todo-item-left">
+              <span class="index-badge">${index + 1}</span>
+              <span class="todo-text">${todo}</span>
+            </div>
+            ${isCompleted ? `
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--success-hover)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            ` : `
+              <button class="delete-btn" onclick="handleDeleteTodo(${index})" aria-label="삭제">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+              </button>
+            `}
+          `;
+          todoList.appendChild(li);
+        });
+      }
+      
+      // 2. 추가 버튼 & 인풋 컨트롤
+      const addBtn = document.getElementById('add-btn');
+      const todoInput = document.getElementById('todo-input');
+      const todoCountBadge = document.getElementById('todo-count');
+      
+      todoCountBadge.innerText = `${state.todos.length} / 5`;
+      
+      if (state.todos.length >= 5) {
+        todoInput.disabled = true;
+        todoInput.placeholder = '최대 등록 가능 한도에 도달했습니다 (5개)';
+        addBtn.disabled = true;
+      } else {
+        todoInput.disabled = false;
+        todoInput.placeholder = '오늘 해야 할 일 입력... (예: 운동하기)';
+        addBtn.disabled = false;
+      }
+      
+      // 3. 추천 미션 결과 패널 싱크
+      const recCard = document.getElementById('recommendation-card');
+      const recTask = document.getElementById('rec-task');
+      
+      if (state.currentSelected) {
+        recTask.innerText = state.currentSelected;
+        recCard.style.display = 'flex';
+      } else {
+        recCard.style.display = 'none';
+      }
+      
+      // 4. 거부권(Veto) 버튼 상태 싱크
+      const vetoBtn = document.getElementById('veto-btn');
+      const remainingUncompleted = state.todos.filter(t => !state.completed.includes(t));
+      
+      // 룰렛이 돌지 않는 평상시나 이미 추천된 미션이 없을 땐 비활성화
+      // 거부권을 이미 썼거나 대안 할 일이 없는 경우(할 일이 1개뿐) 역시 비활성화
+      if (!state.currentSelected || state.vetoUsed || remainingUncompleted.length < 2 || isSpinning) {
+        vetoBtn.disabled = true;
+      } else {
+        vetoBtn.disabled = false;
+      }
+      
+      // 거부권 텍스트 변경
+      vetoBtn.innerHTML = state.vetoUsed 
+        ? '거부권 사용 완료 (0/1) 🚫' 
+        : '거부권 사용하기 (1/1) 🚫';
+        
+      // 5. 스핀 버튼 비활성화 (돌아가고 있는 중이거나, 미완료 할 일이 2개 미만일 때)
+      const spinBtn = document.getElementById('spin-btn');
+      if (isSpinning || remainingUncompleted.length < 2) {
+        spinBtn.disabled = true;
+      } else {
+        spinBtn.disabled = false;
+      }
+      
+      // 6. 통계 싱크
+      const totalCount = state.todos.length;
+      const completedCount = state.completed.length;
+      const rate = totalCount === 0 ? 0 : Math.round((completedCount / totalCount) * 100);
+      
+      document.getElementById('stats-registered').innerText = `${totalCount}개`;
+      document.getElementById('stats-completed').innerText = `${completedCount}개`;
+      document.getElementById('stats-rate').innerText = `${rate}%`;
+      document.getElementById('progress-percent').innerText = `${rate}%`;
+      
+      document.getElementById('progress-bar-fill').style.width = `${rate}%`;
+    }
+
+    // --- 🎉 2D Canvas Confetti Effect (폭죽 애니메이션) ---
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const confettiCtx = confettiCanvas.getContext('2d');
+    let confettiParticles = [];
+    let confettiAnimationId = null;
+
+    function resizeConfettiCanvas() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfettiCanvas);
+    resizeConfettiCanvas();
+
+    class ConfettiParticle {
+      constructor(side) {
+        this.size = Math.random() * 8 + 6;
+        this.color = sectorColors[Math.floor(Math.random() * sectorColors.length)];
+        this.shape = Math.random() > 0.5 ? 'rect' : 'circle';
+        
+        // 화면 양 끝 모서리에서 쏘아 올림
+        if (side === 'left') {
+          this.x = 0;
+          this.y = confettiCanvas.height;
+          this.vx = Math.random() * 12 + 6;
+          this.vy = -(Math.random() * 14 + 14);
+        } else {
+          this.x = confettiCanvas.width;
+          this.y = confettiCanvas.height;
+          this.vx = -(Math.random() * 12 + 6);
+          this.vy = -(Math.random() * 14 + 14);
+        }
+        
+        this.gravity = 0.35;
+        this.drag = 0.97;
+        this.rotation = Math.random() * 360;
+        this.rotationSpeed = Math.random() * 4 - 2;
+      }
+
+      update() {
+        this.vx *= this.drag;
+        this.vy += this.gravity;
+        this.x += this.vx;
+        this.y += this.vy;
+        this.rotation += this.rotationSpeed;
+      }
+
+      draw() {
+        confettiCtx.save();
+        confettiCtx.translate(this.x, this.y);
+        confettiCtx.rotate((this.rotation * Math.PI) / 180);
+        confettiCtx.fillStyle = this.color;
+        
+        if (this.shape === 'rect') {
+          confettiCtx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size);
+        } else {
+          confettiCtx.beginPath();
+          confettiCtx.arc(0, 0, this.size / 2, 0, 2 * Math.PI);
+          confettiCtx.fill();
+        }
+        confettiCtx.restore();
+      }
+    }
+
+    function triggerConfetti() {
+      // 기존에 실행 중이던 애니메이션 프레임 중단
+      if (confettiAnimationId) {
+        cancelAnimationFrame(confettiAnimationId);
+      }
+      
+      confettiParticles = [];
+      
+      // 왼쪽, 오른쪽에서 각각 50개씩 총 100개 발사
+      for (let i = 0; i < 50; i++) {
+        confettiParticles.push(new ConfettiParticle('left'));
+        confettiParticles.push(new ConfettiParticle('right'));
+      }
+      
+      animateConfetti();
+    }
+
+    function animateConfetti() {
+      confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      
+      // 입자들 업데이트 및 드로잉
+      confettiParticles = confettiParticles.filter(p => {
+        p.update();
+        p.draw();
+        
+        // 화면 아래로 벗어난 파티클 제외
+        return p.y <= confettiCanvas.height && p.x >= -20 && p.x <= confettiCanvas.width + 20;
+      });
+      
+      if (confettiParticles.length > 0) {
+        confettiAnimationId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      }
+    }
+  </script>
+</body>
+</html>
